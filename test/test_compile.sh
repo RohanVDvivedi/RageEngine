@@ -1,2 +1,2 @@
-gcc ./test.c -o test.out -lcapp
-./test.out
+gcc ./test_hash_table.c -o test_hash_table.out -lrageengine -lmintxengine -lvolatilepagestore -ltuplelargetypes -lmpdec -ltupleindexer -ltuplestore -lbufferpool -lwale -lblockio -llockking -lboompar -lcutlery -lm -lz
+gcc ./test_bplus_tree.c -o test_bplus_tree.out -lrageengine -lmintxengine -lvolatilepagestore -ltuplelargetypes -lmpdec -ltupleindexer -ltuplestore -lbufferpool -lwale -lblockio -llockking -lboompar -lcutlery -lm -lz
