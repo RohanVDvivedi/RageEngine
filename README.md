@@ -24,8 +24,8 @@ In reality, it is only a soft wrapper over MinTxEngine and VolatilePageStore to 
 ## Using The library
  * add `-lrageengine -lmintxengine -lvolatilepagestore -ltuplelargetypes -lmpdec -ltupleindexer -ltuplestore -lbufferpool -lwale -lblockio -llockking -lboompar -lcutlery -lm -lz` linker flag, while compiling your application
  * do not forget to include appropriate public api headers as and when needed. this includes
-   * `#include<capp/rage_engine_min_tx_engine.h>`
-   * `#include<capp/rage_engine_volatile_page_store.h>`
+   * `#include<rageengine/rage_engine_min_tx_engine.h>`
+   * `#include<rageengine/rage_engine_volatile_page_store.h>`
 
 ## Instructions for uninstalling library
 
