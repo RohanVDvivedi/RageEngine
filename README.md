@@ -6,6 +6,8 @@ It also includes a VolatilePageStore rage_engine that can allow you to make vola
 
 You will need TupleIndexer datastructures using TupleStore data format and TipleLargeTypes based extended types. This apis complete this project.
 
+In reality, it is only a soft wrapper over MinTxEngine and VolatilePageStore to give you a ready-made callback wrapper over it's functions to easily call TupleIndexer and TupleLargeTypes api functions.
+
 ## Setup instructions
 
 **Download source code :**

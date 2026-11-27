@@ -7,7 +7,7 @@ DOWNLOAD_DIR:=/usr/local
 # we may download all the public headers
 
 # list of public api headers (only these headers will be installed)
-PUBLIC_HEADERS:=${PROJECT_NAME}.h rage_engine_min_tx_engine.h rage_engine_volatile_page_store.h
+PUBLIC_HEADERS:=rage_engine.h rage_engine_min_tx_engine.h rage_engine_volatile_page_store.h
 # the library, which we will create
 LIBRARY:=lib${PROJECT_NAME}.a
 # the binary, which will use the created library
