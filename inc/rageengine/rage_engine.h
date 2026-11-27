@@ -69,6 +69,9 @@ struct rage_engine
 	data_type_info* jsonb_extended_type_info;
 
 	uint32_t max_prefix_size_in_bytes;
+
+	// does not own and will not free the passed pointer
+	void (*destroy_rage_engine)(rage_engine* reng);
 };
 
 #endif

@@ -181,6 +181,32 @@ static void initialize_pmm_for_mte(page_modification_methods* pmm_p, mini_transa
 	pmm_p->context = mte;
 }
 
+void destroy_mte_rage_engine(rage_engine* reng)
+{
+	free(reng->text_extended_type_info->containees[0].al.type_info);
+	free(reng->text_extended_type_info);
+
+	free(reng->blob_extended_type_info->containees[0].al.type_info);
+	free(reng->blob_extended_type_info);
+
+	free(reng->numeric_extended_type_info->containees[0].al.type_info->containees[2].al.type_info);
+	free(reng->numeric_extended_type_info->containees[0].al.type_info);
+	free(reng->numeric_extended_type_info);
+
+	free(reng->jsonb_extended_type_info->containees[0].al.type_info);
+	free(reng->jsonb_extended_type_info);
+
+	deinit_worm_tuple_definitions(&(reng->wtd));
+	deinit_page_table_tuple_definitions(&(reng->pttd));
+	deinit_blob_store_tuple_definitions(&(reng->bstd));
+
+	deinitialize_mini_transaction_engine((mini_transaction_engine*)(reng->context));
+
+	free(reng->context);
+	free(reng->pam_p);
+	free(reng->pmm_p);
+}
+
 rage_engine get_rage_engine_for_min_tx_engine(const char* database_file_name, uint32_t page_size, uint32_t page_id_width, uint32_t log_sequence_number_width, uint64_t bufferpool_frame_count, uint64_t wale_append_only_buffer_block_count, uint64_t latch_wait_timeout_in_microseconds, uint64_t write_lock_wait_timeout_in_microseconds, uint64_t checkpointing_period_in_microseconds, uint64_t checkpointing_LSN_diff_in_bytes, uint64_t max_wal_file_size_in_bytes)
 {
 	rage_engine e = {};
@@ -250,6 +276,8 @@ rage_engine get_rage_engine_for_min_tx_engine(const char* database_file_name, ui
 	finalize_type_info(e.jsonb_extended_type_info);
 
 	e.max_prefix_size_in_bytes = MAX_PREFIX_SIZE;
+
+	e.destroy_rage_engine = destroy_mte_rage_engine;
 
 	return e;
 }

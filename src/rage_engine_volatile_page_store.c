@@ -41,7 +41,31 @@ static int free_page_vps(void* context, const void* transaction_id, uint64_t pag
 	return 1;
 }
 
-#include<stdlib.h>
+void destroy_vps_rage_engine(rage_engine* reng)
+{
+	free(reng->text_extended_type_info->containees[0].al.type_info);
+	free(reng->text_extended_type_info);
+
+	free(reng->blob_extended_type_info->containees[0].al.type_info);
+	free(reng->blob_extended_type_info);
+
+	free(reng->numeric_extended_type_info->containees[0].al.type_info->containees[2].al.type_info);
+	free(reng->numeric_extended_type_info->containees[0].al.type_info);
+	free(reng->numeric_extended_type_info);
+
+	free(reng->jsonb_extended_type_info->containees[0].al.type_info);
+	free(reng->jsonb_extended_type_info);
+
+	deinit_worm_tuple_definitions(&(reng->wtd));
+	deinit_page_table_tuple_definitions(&(reng->pttd));
+	deinit_blob_store_tuple_definitions(&(reng->bstd));
+
+	deinitialize_volatile_page_store((volatile_page_store*)(reng->context));
+
+	free(reng->context);
+	free(reng->pam_p);
+	free(reng->pmm_p);
+}
 
 rage_engine get_rage_engine_for_volatile_page_store(const char* temp_file_dir_path, uint32_t page_size, uint8_t page_id_width, uint64_t truncator_period_in_microseconds)
 {
@@ -127,6 +151,8 @@ rage_engine get_rage_engine_for_volatile_page_store(const char* temp_file_dir_pa
 	finalize_type_info(e.jsonb_extended_type_info);
 
 	e.max_prefix_size_in_bytes = MAX_PREFIX_SIZE;
+
+	e.destroy_rage_engine = destroy_vps_rage_engine;
 
 	return e;
 }
