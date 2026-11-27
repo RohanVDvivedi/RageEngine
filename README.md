@@ -9,6 +9,15 @@ You will need TupleIndexer datastructures using TupleStore data format and Tiple
 In reality, it is only a soft wrapper over MinTxEngine and VolatilePageStore to give you a ready-made callback wrapper over it's functions to easily call TupleIndexer and TupleLargeTypes api functions.
 
 ## Setup instructions
+**Install dependencies :**
+ * [Cutlery](https://github.com/RohanVDvivedi/Cutlery)
+ * [ReaderWriterLock](https://github.com/RohanVDvivedi/ReaderWriterLock)
+ * [SerializableInteger](https://github.com/RohanVDvivedi/SerializableInteger)
+ * [TupleStore](https://github.com/RohanVDvivedi/TupleStore)
+ * [TupleIndexer](https://github.com/RohanVDvivedi/TupleIndexer)
+ * [TupleLargeTypes](https://github.com/RohanVDvivedi/TupleLargeTypes)
+ * [MinTxEngine](https://github.com/RohanVDvivedi/MinTxEngine)
+ * [VolatilePageStore](https://github.com/RohanVDvivedi/VolatilePageStore)
 
 **Download source code :**
  * `git clone https://github.com/RohanVDvivedi/RageEngine.git`
