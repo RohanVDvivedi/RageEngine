@@ -31,6 +31,10 @@
 #include<stdint.h>
 #include<serint/large_uints.h>
 
+#define PERSISTENT_EXT_SUB_TYPE    "P" // for extended values read/written from/to disk, i.e. from min_tx_engine
+
+#define VOLATILE_EXT_SUB_TYPE      "V" // for temporary data generated from expressions, are stored in this type, in volatile_page_store engine
+
 typedef struct rage_engine rage_engine;
 struct rage_engine
 {
